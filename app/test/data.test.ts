@@ -1,0 +1,114 @@
+import { describe, expect, it } from "vitest";
+import { profile, profileSchema } from "../data/profile";
+import { site, siteSchema } from "../data/site";
+import { roles, rolesSchema } from "../data/experience";
+import { trainings } from "../data/trainings";
+import { projects, projectsSchema } from "../data/projects";
+import { testimonials } from "../data/testimonials";
+
+describe("profile data", () => {
+	it("carries the real contact identity", () => {
+		expect(profile.name).toBe("Geoffrey Ayap");
+		expect(profile.github).toBe("https://github.com/gundam0910");
+		expect(profile.linkedin).toBe("https://www.linkedin.com/in/geoff101/");
+		expect(profile.email).toBe("geoffrey.ayap@gmail.com");
+	});
+
+	it("ships with the résumé download disabled until the PDF lands", () => {
+		expect(profile.resumeReady).toBe(false);
+	});
+
+	it("rejects malformed profiles", () => {
+		const bad = { ...profile, resumeReady: "yes" };
+		expect(profileSchema.safeParse(bad).success).toBe(false);
+	});
+});
+
+describe("site data", () => {
+	it("has Formspree disconnected until Geoffrey adds the form id", () => {
+		expect(site.formspreeId).toBeNull();
+	});
+
+	it("exposes the five single-page nav anchors in order", () => {
+		expect(site.nav.map((n) => n.id)).toEqual([
+			"about",
+			"experience",
+			"projects",
+			"recognition",
+			"contact",
+		]);
+	});
+
+	it("keeps exactly the three honest stats", () => {
+		expect(site.stats.map((s) => s.value)).toEqual(["15+", "10+", "3"]);
+	});
+
+	it("provides typed role phrases", () => {
+		expect(site.typedPhrases.length).toBeGreaterThanOrEqual(3);
+		expect(site.typedPhrases[0]).toBe("I build core banking systems");
+	});
+
+	it("rejects a non-null junk form id shape", () => {
+		const bad = { ...site, formspreeId: 42 };
+		expect(siteSchema.safeParse(bad).success).toBe(false);
+	});
+});
+
+describe("experience data", () => {
+	it("orders roles current-first with the right statuses", () => {
+		expect(roles.map((r) => r.status)).toEqual(["in-progress", "online", "shipped"]);
+		expect(roles[0].org).toBe("98Labs Inc.");
+	});
+
+	it("marks the gov-health dates as unconfirmed", () => {
+		expect(roles[2].period).toBe("dates tbd");
+	});
+
+	it("maps stacks by layer", () => {
+		expect(roles[1].stack.frontend).toBe("React · TypeScript");
+		expect(roles[1].stack.backend).toBe("Node.js · PostgreSQL");
+	});
+
+	it("rejects an unknown status", () => {
+		const bad = { ...roles[0], status: "DEPRECATED" };
+		expect(rolesSchema.safeParse([bad]).success).toBe(false);
+	});
+});
+
+describe("trainings data", () => {
+	it("lists the three real engagements, newest first", () => {
+		expect(trainings.map((t) => t.year)).toEqual([2019, 2015, 2014]);
+	});
+
+	it("records the TADHack achievement", () => {
+		expect(trainings[2].achievement).toBe("1st Runner-up");
+	});
+});
+
+describe("projects data", () => {
+	it("shows the six public projects without the gov duplicate", () => {
+		expect(projects).toHaveLength(6);
+		expect(projects.some((p) => p.slug.includes("gov"))).toBe(false);
+	});
+
+	it("marks only internal/NDA work", () => {
+		const internal = projects.filter((p) => p.internal);
+		expect(internal).toHaveLength(1);
+		expect(internal[0].slug).toBe("core-banking-tellering");
+	});
+
+	it("carries an impact line for every project", () => {
+		for (const p of projects) expect(p.impact.length).toBeGreaterThan(5);
+	});
+
+	it("rejects an unknown-shaped link entry", () => {
+		const bad = { ...projects[0], links: [{ label: "repo" }] };
+		expect(projectsSchema.safeParse([bad]).success).toBe(false);
+	});
+});
+
+describe("testimonials data", () => {
+	it("is empty today; the section stays hidden", () => {
+		expect(testimonials).toEqual([]);
+	});
+});

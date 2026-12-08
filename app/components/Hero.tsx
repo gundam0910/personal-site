@@ -25,7 +25,13 @@ export function Hero() {
 			<div className="wrap hero-inner">
 				<div className="avatar-ring">
 					<div className="avatar">
-						<img src={profile.photo} alt={profile.name} />
+						<img
+							src={profile.photo}
+							alt={profile.name}
+							width={320}
+							height={320}
+							fetchPriority="high"
+						/>
 						<span className="avatar-label">github avatar · swap ◊</span>
 					</div>
 					<span className="avatar-status" title="Available" />

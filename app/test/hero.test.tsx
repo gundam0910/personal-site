@@ -12,10 +12,13 @@ describe("Hero", () => {
 		expect(screen.getByText(/can't afford downtime/)).toBeInTheDocument();
 	});
 
-	it("renders the avatar photo with alt text", () => {
+	it("renders the avatar photo with alt text, sized and priority-loaded", () => {
 		render(<Hero />);
 		const img = screen.getByAltText("Geoffrey Ayap");
-		expect(img).toHaveAttribute("src", "/img/gh-avatar.jpg");
+		expect(img).toHaveAttribute("src", "/img/gh-avatar.webp");
+		expect(img).toHaveAttribute("width", "320");
+		expect(img).toHaveAttribute("height", "320");
+		expect(img).toHaveAttribute("fetchpriority", "high");
 	});
 
 	it("links the real social profiles", () => {

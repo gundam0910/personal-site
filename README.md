@@ -26,7 +26,7 @@ the components. Invalid data fails loudly at build time.
 | `app/data/experience.ts`   | Role entries: period, status (`online` / `shipped` / `in-progress`), summary, stack by layer                   |
 | `app/data/trainings.ts`    | Conferences & awards                                                                                          |
 | `app/data/projects.ts`     | Project cards: summary, impact line, tags, `internal` flag, optional links                                     |
-| `app/data/testimonials.ts` | Empty today — the section only renders when this has entries                                                   |
+| `app/data/testimonials.ts` | Schema only — no section renders these yet; a future component would consume this file                        |
 
 **Conventions:**
 

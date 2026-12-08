@@ -9,5 +9,6 @@ const testimonialSchema = z.object({
 export type Testimonial = z.infer<typeof testimonialSchema>;
 export { testimonialSchema };
 
-// Empty today — the testimonials section renders only when this has entries.
+// Empty today — no section consumes this yet; a future component would
+// render these (e.g. a carousel) when entries exist.
 export const testimonials: Testimonial[] = [];

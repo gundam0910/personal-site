@@ -70,9 +70,12 @@ recruiters and clients.
 - **Route structure**: `routes.ts` keeps `index` (home, now the full single-page) + a tiny
   redirect route module for the four legacy paths using `redirect(..., 301)`; `/api/contact`
   stays only if a form backend is chosen
-- **Contact form**: PENDING Geoffrey's decision — Formspree (recommended), Supabase, or
-  links-only. If links-only: form section renders contact channels only; `api.contact.ts`
-  is removed. (Decision recorded here once made)
+- **Contact form**: DECIDED — **Formspree** (Geoffrey picked it, 2026-12-08). The form POSTs
+  to `https://formspree.io/f/<id>`; the endpoint id lives in `src/data/site.ts` as
+  `formspreeId: string | null`. Until Geoffrey creates the form and pastes the real id,
+  the form renders in a visible "not yet connected" state (no fake success); client-side
+  Zod validation stays. `api.contact.ts` (console.log stub) is removed — Formspree removes
+  the need for a Worker endpoint entirely.
 - **OG share image**: generate programmatically (headless-browser render of a branded card,
   1200×630) so it ships working; Geoffrey can replace later
 - **Résumé download**: button wired to `/resume.pdf` behind a data flag; ships hidden until
@@ -96,7 +99,8 @@ recruiters and clients.
    optional live/repo links. Gov health stays in the timeline only (dedup vs old projects list)
 5. **Recognition** — compact 3-card strip (conferences + award)
 6. **Contact** — left: pitch + big email + channel chips (GitHub/LinkedIn/résumé);
-   right: form only if a backend is chosen (otherwise links-only layout widens)
+   right: form card — live Formspree submit once the id is set; visible
+   "not yet connected ◊" state until then (never fake success)
 7. **Footer** — © line + `● all systems online — geoff-ayap.site`
 
 ## Data model (`src/data/`)
@@ -107,7 +111,8 @@ recruiters and clients.
   enum (`online|shipped|in-progress`), summary, stack by layer (frontend/backend/infra, optional)
 - `trainings.ts` — name, year, location, achievement?
 - `projects.ts` — slug, name, summary, impact, tags, cover, links?, internal?
-- `site.ts` — nav sections (anchor + label), typed phrases, stats, recognition
+- `site.ts` — nav sections (anchor + label), typed phrases, stats, recognition,
+  `formspreeId` (null until Geoffrey creates the Formspree form)
 - `testimonials.ts` — optional, empty array today
 - All parsed with Zod schemas in the same files; components import the parsed exports only
 
@@ -121,7 +126,7 @@ recruiters and clients.
 6. Experience & Trainings cards
 7. Projects grid + covers
 8. Recognition strip
-9. Contact (+ form per decision) 
+9. Contact (+ Formspree-wired form, honest not-connected state until id added)
 10. SEO/perf pass (meta, JSON-LD, OG image, sitemap fix, Lighthouse pass)
 11. Tests + ESLint/Prettier + README/TODO list
 
@@ -133,4 +138,5 @@ recruiters and clients.
 - Optional per-project live/repo links and real covers
 - OG share image replacement (generated one ships in the meantime)
 - 3–4 typed role phrases (mockup phrases ship as defaults — reword freely)
-- Contact form backend decision (this doc's one open question)
+- Contact form backend decision — DECIDED: Formspree. Remaining: create the form at
+  formspree.io (free), paste the form id into `src/data/site.ts` → form goes live

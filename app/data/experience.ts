@@ -24,10 +24,19 @@ export const rolesSchema = z.array(roleSchema);
 export const roles: Role[] = rolesSchema.parse([
 	{
 		org: "98Labs Inc.",
+		title: "Software Engineer",
+		project: "Regan (risi.biz)",
+		period: "Aug 2026 – present",
+		status: "in-progress",
+		summary: "Platform/product engineering on risi.biz, engaged through 98Labs.",
+		stack: {},
+	},
+	{
+		org: "98Labs Inc.",
 		title: "Senior Software Engineer",
 		project: "PICK.A.ROO Merchant Portal",
-		period: "2025 – present",
-		status: "in-progress",
+		period: "2025 – Jun 2026",
+		status: "online",
 		summary:
 			"Frontend engineering on the merchant portal of a Filipino lifestyle super-app, plus architecture docs and technical handover.",
 		stack: { frontend: "React · Next.js", backend: "Node.js" },

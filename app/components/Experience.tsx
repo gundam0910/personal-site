@@ -55,7 +55,7 @@ export function Experience() {
 									{role.project ? ` · ${role.title}` : ""}
 								</p>
 								<p className="desc">{role.summary}</p>
-								{role.stack && (
+								{role.stack && (role.stack.frontend || role.stack.backend || role.stack.infra) && (
 									<p className="stackline">
 										{role.stack.frontend && (
 											<>

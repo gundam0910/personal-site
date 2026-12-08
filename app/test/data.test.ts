@@ -56,17 +56,35 @@ describe("site data", () => {
 
 describe("experience data", () => {
 	it("orders roles current-first with the right statuses", () => {
-		expect(roles.map((r) => r.status)).toEqual(["in-progress", "online", "shipped"]);
+		expect(roles.map((r) => r.status)).toEqual(["in-progress", "online", "online", "shipped"]);
 		expect(roles[0].org).toBe("98Labs Inc.");
 	});
 
+	it("leads with the Regan engagement (via 98Labs, started Aug 2026)", () => {
+		expect(roles[0].project).toBe("Regan (risi.biz)");
+		expect(roles[0].title).toBe("Software Engineer");
+		expect(roles[0].period).toBe("Aug 2026 – present");
+		expect(roles[0].summary).toContain("risi.biz");
+	});
+
+	it("closes PICK.A.ROO in June 2026 but keeps the system online", () => {
+		expect(roles[1].project).toBe("PICK.A.ROO Merchant Portal");
+		expect(roles[1].period).toBe("2025 – Jun 2026");
+		expect(roles[1].status).toBe("online");
+	});
+
 	it("marks the gov-health dates as unconfirmed", () => {
-		expect(roles[2].period).toBe("dates tbd");
+		expect(roles[3].period).toBe("dates tbd");
 	});
 
 	it("maps stacks by layer", () => {
-		expect(roles[1].stack.frontend).toBe("React · TypeScript");
-		expect(roles[1].stack.backend).toBe("Node.js · PostgreSQL");
+		expect(roles[2].stack.frontend).toBe("React · TypeScript");
+		expect(roles[2].stack.backend).toBe("Node.js · PostgreSQL");
+	});
+
+	it("omits the stack line where no layers are known", () => {
+		expect(roles[0].stack.frontend).toBeUndefined();
+		expect(roles[0].stack.backend).toBeUndefined();
 	});
 
 	it("rejects an unknown status", () => {

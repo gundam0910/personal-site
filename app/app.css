@@ -1,6 +1,8 @@
 @import "tailwindcss" source(".");
 @plugin "daisyui" {
-	themes: site-light --default, site-dark --prefersdark;
+	themes:
+		site-light --default,
+		site-dark --prefersdark;
 }
 
 @plugin "daisyui/theme" {
@@ -234,7 +236,10 @@ section[id] {
 	margin-bottom: 36px;
 }
 .sec-title .mark {
-	background: linear-gradient(transparent 62%, color-mix(in srgb, var(--amber) 38%, transparent) 62%);
+	background: linear-gradient(
+		transparent 62%,
+		color-mix(in srgb, var(--amber) 38%, transparent) 62%
+	);
 	padding: 0 2px;
 }
 .sec-title .dim {
@@ -910,30 +915,68 @@ section[id] {
 }
 .c1 {
 	background:
-		radial-gradient(120% 150% at 12% 8%, color-mix(in srgb, var(--amber) 34%, transparent), transparent 56%),
-		repeating-linear-gradient(45deg, transparent 0 10px, color-mix(in srgb, var(--ink) 4%, transparent) 10px 11px),
+		radial-gradient(
+			120% 150% at 12% 8%,
+			color-mix(in srgb, var(--amber) 34%, transparent),
+			transparent 56%
+		),
+		repeating-linear-gradient(
+			45deg,
+			transparent 0 10px,
+			color-mix(in srgb, var(--ink) 4%, transparent) 10px 11px
+		),
 		var(--bg-soft);
 }
 .c2 {
 	background:
-		repeating-radial-gradient(circle at 70% 38%, transparent 0 18px, color-mix(in srgb, var(--teal) 22%, transparent) 18px 19.5px),
-		radial-gradient(90% 120% at 70% 38%, color-mix(in srgb, var(--teal) 10%, transparent), transparent 60%),
+		repeating-radial-gradient(
+			circle at 70% 38%,
+			transparent 0 18px,
+			color-mix(in srgb, var(--teal) 22%, transparent) 18px 19.5px
+		),
+		radial-gradient(
+			90% 120% at 70% 38%,
+			color-mix(in srgb, var(--teal) 10%, transparent),
+			transparent 60%
+		),
 		var(--bg-soft);
 }
 .c3 {
 	background:
-		linear-gradient(90deg, transparent 0 33.3%, color-mix(in srgb, var(--ink) 5%, transparent) 33.3% 33.6%, transparent 33.6% 66.6%, color-mix(in srgb, var(--ink) 5%, transparent) 66.6% 66.9%, transparent 66.9%),
-		repeating-linear-gradient(0deg, transparent 0 14px, color-mix(in srgb, var(--amber) 18%, transparent) 14px 15px),
+		linear-gradient(
+			90deg,
+			transparent 0 33.3%,
+			color-mix(in srgb, var(--ink) 5%, transparent) 33.3% 33.6%,
+			transparent 33.6% 66.6%,
+			color-mix(in srgb, var(--ink) 5%, transparent) 66.6% 66.9%,
+			transparent 66.9%
+		),
+		repeating-linear-gradient(
+			0deg,
+			transparent 0 14px,
+			color-mix(in srgb, var(--amber) 18%, transparent) 14px 15px
+		),
 		var(--bg-soft);
 }
 .c4 {
 	background:
-		radial-gradient(58% 88% at 22% 30%, color-mix(in srgb, var(--blue) 26%, transparent), transparent 60%),
-		radial-gradient(52% 80% at 76% 70%, color-mix(in srgb, var(--teal) 20%, transparent), transparent 62%),
+		radial-gradient(
+			58% 88% at 22% 30%,
+			color-mix(in srgb, var(--blue) 26%, transparent),
+			transparent 60%
+		),
+		radial-gradient(
+			52% 80% at 76% 70%,
+			color-mix(in srgb, var(--teal) 20%, transparent),
+			transparent 62%
+		),
 		var(--bg-soft);
 }
 .c5 {
-	background: radial-gradient(color-mix(in srgb, var(--violet) 30%, transparent) 1.4px, transparent 1.5px);
+	background: radial-gradient(
+		color-mix(in srgb, var(--violet) 30%, transparent) 1.4px,
+		transparent 1.5px
+	);
 	background-size: 16px 16px;
 	background-color: var(--bg-soft);
 }
@@ -941,7 +984,11 @@ section[id] {
 	background:
 		linear-gradient(color-mix(in srgb, var(--ink) 4%, transparent) 1px, transparent 1px),
 		linear-gradient(90deg, color-mix(in srgb, var(--ink) 4%, transparent) 1px, transparent 1px),
-		radial-gradient(70% 110% at 82% 12%, color-mix(in srgb, var(--amber) 18%, transparent), transparent 55%);
+		radial-gradient(
+			70% 110% at 82% 12%,
+			color-mix(in srgb, var(--amber) 18%, transparent),
+			transparent 55%
+		);
 	background-size:
 		22px 22px,
 		22px 22px,

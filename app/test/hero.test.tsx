@@ -41,10 +41,7 @@ describe("Hero", () => {
 
 	it("points the primary CTA at the contact section and hides decorations", () => {
 		render(<Hero />);
-		expect(screen.getByRole("link", { name: "Get in touch" })).toHaveAttribute(
-			"href",
-			"#contact",
-		);
+		expect(screen.getByRole("link", { name: "Get in touch" })).toHaveAttribute("href", "#contact");
 		const decorations = screen.getAllByText("</>");
 		for (const el of decorations) {
 			expect(el.closest("[aria-hidden='true']")).not.toBeNull();

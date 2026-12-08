@@ -13,9 +13,7 @@ describe("Projects", () => {
 	it("shows names, summaries, and impact lines", () => {
 		render(<Projects />);
 		expect(screen.getByText("PICK.A.ROO Merchant Portal")).toBeInTheDocument();
-		expect(
-			screen.getByText(/handover-ready — docs \+ KT for the next team/),
-		).toBeInTheDocument();
+		expect(screen.getByText(/handover-ready — docs \+ KT for the next team/)).toBeInTheDocument();
 	});
 
 	it("marks exactly one project as internal access", () => {

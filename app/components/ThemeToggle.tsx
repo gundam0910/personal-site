@@ -12,9 +12,15 @@ export function ThemeToggle() {
 	const [theme, setTheme] = useState<"light" | "dark">("light");
 
 	useEffect(() => {
-		const initial = readInitialTheme();
-		document.documentElement.setAttribute("data-theme", initial);
-		setTheme(initial);
+		// The inline no-flash script has already set data-theme pre-paint; this
+		// just syncs the button's state. Deferred a tick to keep the effect
+		// free of synchronous state writes.
+		const id = window.setTimeout(() => {
+			const initial = readInitialTheme();
+			document.documentElement.setAttribute("data-theme", initial);
+			setTheme(initial);
+		}, 0);
+		return () => window.clearTimeout(id);
 	}, []);
 
 	function toggle() {

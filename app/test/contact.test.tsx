@@ -65,10 +65,7 @@ describe("Contact", () => {
 
 	it("links the real channels", () => {
 		render(<Contact />);
-		expect(screen.getByRole("link", { name: /github/i })).toHaveAttribute(
-			"href",
-			profile.github,
-		);
+		expect(screen.getByRole("link", { name: /github/i })).toHaveAttribute("href", profile.github);
 		expect(screen.getByRole("link", { name: /linkedin/i })).toHaveAttribute(
 			"href",
 			profile.linkedin,

@@ -27,8 +27,7 @@ export function Experience() {
 		<section id="experience" className="sec">
 			<div className="wrap">
 				<h2 className="sec-title">
-					<span className="mark">Experiences</span>{" "}
-					<span className="dim">&amp; Trainings</span>
+					<span className="mark">Experiences</span> <span className="dim">&amp; Trainings</span>
 				</h2>
 				<div className="xp-grid">
 					<div>
@@ -36,7 +35,10 @@ export function Experience() {
 							Experience <span className="cnt">· systems_log</span>
 						</p>
 						{roles.map((role) => (
-							<article className={`xp-card ${STATUS_CLASS[role.status]}`} key={`${role.org}-${role.title}`}>
+							<article
+								className={`xp-card ${STATUS_CLASS[role.status]}`}
+								key={`${role.org}-${role.title}`}
+							>
 								<div className="meta">
 									<span className="when">
 										{role.period}

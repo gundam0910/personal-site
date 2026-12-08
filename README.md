@@ -1,109 +1,69 @@
-# Welcome to React Router + Cloudflare Workers!
+# geoff-ayap.site — Geoffrey Ayap's personal site
 
-[![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/cloudflare/templates/tree/main/react-router-starter-template)
+Single-page portfolio for Geoffrey Ayap (Senior Software Engineer, 15+ yrs, 98Labs Inc.)
+built with React Router v7 (framework mode), TypeScript, Tailwind CSS 4, and Cloudflare
+Workers. Design: light-first "systems log" — status chips, typed rotating line, honest
+stats. Dark mode included (toggle + `prefers-color-scheme`).
 
-![React Router Starter Template Preview](https://imagedelivery.net/wSMYJvS3Xw-n339CbDyDIA/bfdc2f85-e5c9-4c92-128b-3a6711249800/public)
-
-<!-- dash-content-start -->
-
-A modern, production-ready template for building full-stack React applications using [React Router](https://reactrouter.com/) and the [Cloudflare Vite plugin](https://developers.cloudflare.com/workers/vite-plugin/).
-
-## Features
-
-- 🚀 Server-side rendering
-- ⚡️ Hot Module Replacement (HMR)
-- 📦 Asset bundling and optimization
-- 🔄 Data loading and mutations
-- 🔒 TypeScript by default
-- 🎉 TailwindCSS for styling
-- 📖 [React Router docs](https://reactrouter.com/)
-- 🔎 Built-in Observability to monitor your Worker
-<!-- dash-content-end -->
-
-## Getting Started
-
-Outside of this repo, you can start a new project with this template using [C3](https://developers.cloudflare.com/pages/get-started/c3/) (the `create-cloudflare` CLI):
-
-```bash
-npm create cloudflare@latest -- --template=cloudflare/templates/react-router-starter-template
-```
-
-A live public deployment of this template is available at [https://react-router-starter-template.templates.workers.dev](https://react-router-starter-template.templates.workers.dev)
-
-### Installation
-
-Install the dependencies:
+## Quickstart
 
 ```bash
 npm install
+npm run dev        # http://localhost:5173
+npm run verify     # typecheck + lint + tests + build
+npm run deploy     # wrangler deploy (production)
 ```
 
-### Development
+## Editing site content (no component changes needed)
 
-Start the development server with HMR:
+All content lives in **typed, Zod-validated files under `app/data/`** — edit these, never
+the components. Invalid data fails loudly at build time.
 
-```bash
-npm run dev
-```
+| File                       | What's in it                                                                                                  |
+| -------------------------- | ------------------------------------------------------------------------------------------------------------- |
+| `app/data/profile.ts`      | Name, role, positioning line, summary, email, GitHub, LinkedIn, photo path, availability, `resumeReady` flag   |
+| `app/data/site.ts`         | Typed rotating phrases, nav sections, the 3 stats, **`formspreeId`**                                           |
+| `app/data/experience.ts`   | Role entries: period, status (`online` / `shipped` / `in-progress`), summary, stack by layer                   |
+| `app/data/trainings.ts`    | Conferences & awards                                                                                          |
+| `app/data/projects.ts`     | Project cards: summary, impact line, tags, `internal` flag, optional links                                     |
+| `app/data/testimonials.ts` | Empty today — the section only renders when this has entries                                                   |
 
-Your application will be available at `http://localhost:5173`.
+**Conventions:**
 
-## Typegen
+- `◊` and `dates tbd` mark unfilled content slots. Never invent metrics, dates, or quotes.
+- Statuses drive the card accent colors and chips; keep them from the allowed enum.
+- Light/dark tokens live in `app/app.css`; both themes must stay WCAG AA.
 
-Generate types for your Cloudflare bindings in `wrangler.json`:
+## TODO slots (fill these in)
 
-```sh
-npm run typegen
-```
+1. **Professional hero photo** — replace `public/img/gh-avatar.jpg` (currently the GitHub
+   avatar) and update `profile.photo` if the filename changes.
+2. **Résumé PDF** — drop `public/resume.pdf`, then set `profile.resumeReady: true`
+   (the download button stays hidden until then).
+3. **Formspree** — create a form at formspree.io (free), put the endpoint id in
+   `site.formspreeId`. Until then the form shows "not yet connected" (no fake success).
+4. **Gov-health dates** — confirm the engagement range and replace `"dates tbd"` in
+   `app/data/experience.ts`.
+5. **Typed phrases** — reword `site.typedPhrases` (3–4 lines you want to rotate).
+6. **OG share image** — replace `public/og.png` (1200×630) with a final design if wanted.
+7. **Project links** — add `links: [{ label, url }]` per project in `app/data/projects.ts`.
 
-## Building for Production
+## Routes
 
-Create a production build:
+- `/` — the single-page portfolio (hero → about → experience → projects → recognition → contact)
+- `/about`, `/experience`, `/projects`, `/contact` — **301 redirects** to `/#about` etc.
+  (old links keep working; sitemap lists only the canonical `/`)
+- Unknown paths → 404
 
-```bash
-npm run build
-```
+## Tooling
 
-## Previewing the Production Build
+- `npm run verify` — typecheck (`tsc -b`) + ESLint + Vitest + production build
+- Tests: Vitest + React Testing Library (`app/test/`), jsdom
+- Fonts are self-hosted (woff2 subsets in `public/fonts/`, preloaded) — no Google Fonts CDN
+- SEO: per-page title/description, canonical, Open Graph + Twitter card, JSON-LD `Person`,
+  `public/sitemap.xml`, `public/robots.txt`
 
-Preview the production build locally:
+## Design doc & plan
 
-```bash
-npm run preview
-```
-
-## Deployment
-
-If you don't have a Cloudflare account, [create one here](https://dash.cloudflare.com/sign-up)! Go to your [Workers dashboard](https://dash.cloudflare.com/?to=%2F%3Aaccount%2Fworkers-and-pages) to see your [free custom Cloudflare Workers subdomain](https://developers.cloudflare.com/workers/configuration/routing/workers-dev/) on `*.workers.dev`.
-
-Once that's done, you can build your app:
-
-```sh
-npm run build
-```
-
-And deploy it:
-
-```sh
-npm run deploy
-```
-
-To deploy a preview URL:
-
-```sh
-npx wrangler versions upload
-```
-
-You can then promote a version to production after verification or roll it out progressively.
-
-```sh
-npx wrangler versions deploy
-```
-
-## Styling
-
-This template comes with [Tailwind CSS](https://tailwindcss.com/) already configured for a simple default starting experience. You can use whatever CSS framework you prefer.
-
----
-
-Built with ❤️ using React Router.
+- Spec: `docs/superpowers/specs/2026-12-08-portfolio-redesign-design.md`
+- Implementation plan: `docs/superpowers/plans/2026-12-08-portfolio-redesign.md`

@@ -62,12 +62,10 @@ export function Contact({ formspreeIdOverride }: { formspreeIdOverride?: string 
 				</h2>
 				<div className="contact-grid">
 					<div className="contact-copy">
-						<p className="lede">
-							Let's talk about something that can't afford downtime.
-						</p>
+						<p className="lede">Let's talk about something that can't afford downtime.</p>
 						<p>
-							Open to remote roles, Philippine opportunities, and freelance or
-							consulting work. Fastest route is email — I read everything.
+							Open to remote roles, Philippine opportunities, and freelance or consulting work.
+							Fastest route is email — I read everything.
 						</p>
 						<a className="big-mail" href={`mailto:${profile.email}`}>
 							{profile.email}
@@ -133,9 +131,7 @@ export function Contact({ formspreeIdOverride }: { formspreeIdOverride?: string 
 								{state === "submitting" ? "Sending…" : "Send message"}
 							</button>
 							{state === "success" && (
-								<p className="form-status ok">
-									Message sent — I'll get back to you soon.
-								</p>
+								<p className="form-status ok">Message sent — I'll get back to you soon.</p>
 							)}
 							{state === "error" && (
 								<p className="form-status err">

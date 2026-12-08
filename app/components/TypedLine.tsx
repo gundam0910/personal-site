@@ -13,10 +13,14 @@ export function TypedLine({ phrases }: { phrases: string[] }) {
 	useEffect(() => {
 		if (phrases.length <= 1) return;
 		// Reduced motion: show the full phrase, run no timers, no blinking caret.
+		// (Set inside a macrotask so the browser, not the effect body, applies it.)
 		if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-			setText(phrases[0]);
-			setStaticMode(true);
-			return;
+			const id = window.setTimeout(() => {
+				setText(phrases[0]);
+				setStaticMode(true);
+			}, 0);
+			timer.current = id;
+			return () => window.clearTimeout(id);
 		}
 		let phrase = 0;
 		let char = phrases[0].length;

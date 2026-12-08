@@ -4,7 +4,7 @@ import { MemoryRouter } from "react-router";
 import Home, { links, meta } from "../routes/home";
 
 describe("Home meta/SEO", () => {
-	const metas = meta({} as Parameters<typeof meta>[0]);
+	const metas = meta();
 
 	it("titles the page and describes the positioning", () => {
 		expect(metas).toEqual(
@@ -31,9 +31,7 @@ describe("Home meta/SEO", () => {
 	});
 
 	it("sets the canonical URL", () => {
-		expect(links()).toEqual([
-			{ rel: "canonical", href: "https://geoff-ayap.site/" },
-		]);
+		expect(links()).toEqual([{ rel: "canonical", href: "https://geoff-ayap.site/" }]);
 	});
 });
 

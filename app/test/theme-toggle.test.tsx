@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from "@testing-library/react";
+import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { beforeEach, describe, expect, it } from "vitest";
 import { ThemeToggle } from "../components/ThemeToggle";
 
@@ -23,10 +23,12 @@ describe("ThemeToggle", () => {
 		expect(btn.textContent).toBe("☾");
 	});
 
-	it("honors a stored preference on mount", () => {
+	it("honors a stored preference on mount", async () => {
 		window.localStorage.setItem("site-theme", "dark");
 		render(<ThemeToggle />);
-		expect(document.documentElement.getAttribute("data-theme")).toBe("dark");
+		await waitFor(() => {
+			expect(document.documentElement.getAttribute("data-theme")).toBe("dark");
+		});
 		expect(screen.getByRole("button").textContent).toBe("☼");
 	});
 });

@@ -17,9 +17,7 @@ describe("Header", () => {
 
 	it("offers the theme toggle", () => {
 		render(<Header />);
-		expect(
-			screen.getByRole("button", { name: /toggle light \/ dark theme/i }),
-		).toBeInTheDocument();
+		expect(screen.getByRole("button", { name: /toggle light \/ dark theme/i })).toBeInTheDocument();
 	});
 });
 

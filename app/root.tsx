@@ -11,10 +11,34 @@ import type { Route } from "./+types/root";
 import "./app.css";
 
 export const links: Route.LinksFunction = () => [
-	{ rel: "preload", href: "/fonts/space-grotesk-700.woff2", as: "font", type: "font/woff2", crossOrigin: "anonymous" },
-	{ rel: "preload", href: "/fonts/ibm-plex-sans-400.woff2", as: "font", type: "font/woff2", crossOrigin: "anonymous" },
-	{ rel: "preload", href: "/fonts/ibm-plex-sans-500.woff2", as: "font", type: "font/woff2", crossOrigin: "anonymous" },
-	{ rel: "preload", href: "/fonts/ibm-plex-mono-500.woff2", as: "font", type: "font/woff2", crossOrigin: "anonymous" },
+	{
+		rel: "preload",
+		href: "/fonts/space-grotesk-700.woff2",
+		as: "font",
+		type: "font/woff2",
+		crossOrigin: "anonymous",
+	},
+	{
+		rel: "preload",
+		href: "/fonts/ibm-plex-sans-400.woff2",
+		as: "font",
+		type: "font/woff2",
+		crossOrigin: "anonymous",
+	},
+	{
+		rel: "preload",
+		href: "/fonts/ibm-plex-sans-500.woff2",
+		as: "font",
+		type: "font/woff2",
+		crossOrigin: "anonymous",
+	},
+	{
+		rel: "preload",
+		href: "/fonts/ibm-plex-mono-500.woff2",
+		as: "font",
+		type: "font/woff2",
+		crossOrigin: "anonymous",
+	},
 ];
 
 // Runs before hydration so the correct theme is set on first paint (no flash).
@@ -64,9 +88,7 @@ export function ErrorBoundary({ error }: Route.ErrorBoundaryProps) {
 	if (isRouteErrorResponse(error)) {
 		message = error.status === 404 ? "404" : "Error";
 		details =
-			error.status === 404
-				? "The requested page could not be found."
-				: error.statusText || details;
+			error.status === 404 ? "The requested page could not be found." : error.statusText || details;
 	} else if (import.meta.env.DEV && error && error instanceof Error) {
 		details = error.message;
 		stack = error.stack;

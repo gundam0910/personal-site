@@ -14,21 +14,21 @@ export function About() {
 				<div className="about-grid">
 					<div className="about-copy">
 						<p>
-							Hi! I'm <b>Geoffrey Ayap</b>, a senior software engineer based in the
-							Philippines with <b>15+ years</b> building systems where "it mostly
-							works" isn't good enough — core banking infrastructure, national
-							government health platforms, and consumer-facing super-apps.
+							Hi! I'm <b>Geoffrey Ayap</b>, a senior software engineer based in the Philippines with{" "}
+							<b>15+ years</b> building systems where "it mostly works" isn't good enough — core
+							banking infrastructure, national government health platforms, and consumer-facing
+							super-apps.
 						</p>
 						<p>
-							My day-to-day sits across the stack: <b>React, Next.js, Angular</b> on
-							the frontend; <b>Node.js and PHP (Laravel/Lumen)</b> on the backend;{" "}
-							<b>PostgreSQL</b> underneath. I care more about shipping something
-							maintainable and correct than chasing the newest framework.
+							My day-to-day sits across the stack: <b>React, Next.js, Angular</b> on the frontend;{" "}
+							<b>Node.js and PHP (Laravel/Lumen)</b> on the backend; <b>PostgreSQL</b> underneath. I
+							care more about shipping something maintainable and correct than chasing the newest
+							framework.
 						</p>
 						<p>
-							Currently with <b>98Labs Inc.</b>, open to remote / international
-							roles, local opportunities, and freelance engagements — particularly
-							fintech, govtech, or product engineering at scale.
+							Currently with <b>98Labs Inc.</b>, open to remote / international roles, local
+							opportunities, and freelance engagements — particularly fintech, govtech, or product
+							engineering at scale.
 						</p>
 					</div>
 					<div className="facts-card">

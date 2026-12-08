@@ -13,7 +13,9 @@ export function Projects() {
 					{projects.map((p, i) => (
 						<article className="proj" key={p.slug}>
 							<div className={`cover ${COVER_CLASSES[i % COVER_CLASSES.length]}`}>
-								<span className="art-id">{`art_00${i + 1}`} · <span className="todo">◊</span></span>
+								<span className="art-id">
+									{`art_00${i + 1}`} · <span className="todo">◊</span>
+								</span>
 							</div>
 							<div className="proj-body">
 								<h3>{p.name}</h3>
@@ -29,7 +31,7 @@ export function Projects() {
 											{link.label} ↗
 										</a>
 									))}
-				</div>
+								</div>
 							</div>
 						</article>
 					))}

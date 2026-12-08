@@ -11,7 +11,7 @@ import { profile } from "../data/profile";
 const SITE_URL = "https://geoff-ayap.site";
 const OG_IMAGE = `${SITE_URL}/og.png`;
 
-export function meta({}: Route.MetaArgs) {
+export function meta() {
 	return [
 		{ title: `${profile.name} — ${profile.role}` },
 		{ name: "description", content: profile.positioning },
@@ -29,9 +29,7 @@ export function meta({}: Route.MetaArgs) {
 	];
 }
 
-export const links: Route.LinksFunction = () => [
-	{ rel: "canonical", href: `${SITE_URL}/` },
-];
+export const links: Route.LinksFunction = () => [{ rel: "canonical", href: `${SITE_URL}/` }];
 
 const personJsonLd = JSON.stringify({
 	"@context": "https://schema.org",
@@ -52,10 +50,7 @@ export default function Home() {
 			<Projects />
 			<Recognition />
 			<Contact />
-			<script
-				type="application/ld+json"
-				dangerouslySetInnerHTML={{ __html: personJsonLd }}
-			/>
+			<script type="application/ld+json" dangerouslySetInnerHTML={{ __html: personJsonLd }} />
 		</PageLayout>
 	);
 }

@@ -46,11 +46,14 @@ describe("Contact", () => {
 		const [url, init] = fetchMock.mock.calls[0];
 		expect(url).toBe("https://formspree.io/f/testid");
 		expect(init.method).toBe("POST");
-		expect(JSON.parse(init.body)).toEqual({
-			name: "Ana Reyes",
-			email: "ana@example.com",
-			message: "We're building a payments platform and could use your help.",
-		});
+		// Formspree rejects JSON bodies sent with a browser Origin header;
+		// urlencoded (their documented Ajax shape) is the reliable path.
+		const body = new URLSearchParams(init.body as string);
+		expect(body.get("name")).toBe("Ana Reyes");
+		expect(body.get("email")).toBe("ana@example.com");
+		expect(body.get("message")).toBe(
+			"We're building a payments platform and could use your help.",
+		);
 	});
 
 	it("never fakes success: a failed POST points to direct email", async () => {

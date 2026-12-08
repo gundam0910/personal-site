@@ -46,10 +46,13 @@ export function Contact({
 		setErrors({});
 		setState("submitting");
 		try {
+			// Formspree rejects JSON bodies carrying a browser Origin header
+			// (HTTP 400 BAD_FORM_POST_REQUEST); urlencoded is their documented
+			// Ajax shape and works from any origin.
 			const res = await fetch(`https://formspree.io/f/${formspreeId}`, {
 				method: "POST",
-				headers: { "Content-Type": "application/json", Accept: "application/json" },
-				body: JSON.stringify(result.data),
+				headers: { Accept: "application/json" },
+				body: new URLSearchParams(result.data),
 			});
 			if (!res.ok) throw new Error("Request failed");
 			setState("success");

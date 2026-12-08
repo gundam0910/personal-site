@@ -206,5 +206,8 @@ dist
 # Personal CV / Resume / TPF documents
 docs/*.docx
 
+# Superpowers visual-companion brainstorm sessions
+.superpowers/
+
 # MSYS / Windows crash dumps
 *.stackdump

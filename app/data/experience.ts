@@ -29,7 +29,7 @@ export const roles: Role[] = rolesSchema.parse([
 		period: "Aug 2026 – present",
 		status: "in-progress",
 		summary: "Platform/product engineering on risi.biz, engaged through 98Labs.",
-		stack: {},
+		stack: { frontend: "Next.js · React · Tailwind", backend: "Supabase" },
 	},
 	{
 		org: "98Labs Inc.",

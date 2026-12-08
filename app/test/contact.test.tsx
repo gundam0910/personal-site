@@ -19,7 +19,7 @@ afterEach(() => {
 
 describe("Contact", () => {
 	it("shows an honest not-connected state while formspreeId is null", () => {
-		render(<Contact />);
+		render(<Contact formspreeIdOverride={null} />);
 		expect(screen.getByText(/not yet connected/i)).toBeInTheDocument();
 		expect(screen.getByLabelText("Name")).toBeDisabled();
 		expect(screen.getByRole("button", { name: /send message/i })).toBeDisabled();

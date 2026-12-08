@@ -32,7 +32,6 @@ export function Hero() {
 							height={320}
 							fetchPriority="high"
 						/>
-						<span className="avatar-label">github avatar · swap ◊</span>
 					</div>
 					<span className="avatar-status" title="Available" />
 				</div>

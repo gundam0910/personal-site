@@ -37,6 +37,6 @@ export const profile: Profile = profileSchema.parse({
 	availability: "Open — remote / freelance",
 	coreStack: "TS · React · Node · Laravel",
 	githubSince: "2011",
-	photo: "/img/gh-avatar.webp",
-	resumeReady: false,
+	photo: "/img/geoffrey-portrait.webp",
+	resumeReady: true,
 });

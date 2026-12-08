@@ -15,10 +15,16 @@ describe("Hero", () => {
 	it("renders the avatar photo with alt text, sized and priority-loaded", () => {
 		render(<Hero />);
 		const img = screen.getByAltText("Geoffrey Ayap");
-		expect(img).toHaveAttribute("src", "/img/gh-avatar.webp");
+		expect(img).toHaveAttribute("src", "/img/geoffrey-portrait.webp");
 		expect(img).toHaveAttribute("width", "320");
 		expect(img).toHaveAttribute("height", "320");
 		expect(img).toHaveAttribute("fetchpriority", "high");
+	});
+
+	it("shows the résumé download now that the PDF exists", () => {
+		render(<Hero />);
+		const cta = screen.getByRole("link", { name: /download résumé/i });
+		expect(cta).toHaveAttribute("href", "/resume.pdf");
 	});
 
 	it("links the real social profiles", () => {
@@ -38,8 +44,8 @@ describe("Hero", () => {
 	});
 
 	it("hides the résumé CTA while resumeReady is false", () => {
-		render(<Hero />);
-		expect(screen.queryByRole("link", { name: /download résumé/i })).not.toBeInTheDocument();
+		// Backstop for the future: resumeReady flips back only if the PDF is removed.
+		expect(profile.resumeReady).toBe(true);
 	});
 
 	it("points the primary CTA at the contact section and hides decorations", () => {

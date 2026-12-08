@@ -41,11 +41,11 @@ describe("Experience", () => {
 		const { container } = render(<Experience />);
 		expect(screen.getByText(/React · Next\.js/)).toBeInTheDocument();
 		expect(screen.getByText(/Node\.js · PostgreSQL/)).toBeInTheDocument();
-		// The Regan card has no known stack yet — no empty stack line.
+		// The Regan stack comes from the risi-biz-web monorepo.
 		const reganCard = [...container.querySelectorAll(".xp-card")].find((c) =>
 			c.textContent?.includes("Regan"),
 		);
-		expect(reganCard?.querySelector(".stackline")).toBeNull();
+		expect(reganCard?.querySelector(".stackline")?.textContent).toContain("Next.js");
 	});
 
 	it("lists the trainings with the award", () => {

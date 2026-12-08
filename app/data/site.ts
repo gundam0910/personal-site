@@ -31,5 +31,5 @@ export const site: Site = siteSchema.parse({
 	],
 	// TODO(Geoffrey): create the form at formspree.io and paste the endpoint id
 	// (e.g. "abcdwxyz") — until then the contact form renders "not yet connected".
-	formspreeId: null,
+	formspreeId: "mzegzyyn",
 });

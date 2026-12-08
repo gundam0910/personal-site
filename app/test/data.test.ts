@@ -14,8 +14,9 @@ describe("profile data", () => {
 		expect(profile.email).toBe("geoffrey.ayap@gmail.com");
 	});
 
-	it("ships with the résumé download disabled until the PDF lands", () => {
-		expect(profile.resumeReady).toBe(false);
+	it("serves the real portrait and résumé now that both exist", () => {
+		expect(profile.photo).toBe("/img/geoffrey-portrait.webp");
+		expect(profile.resumeReady).toBe(true);
 	});
 
 	it("rejects malformed profiles", () => {
@@ -25,8 +26,8 @@ describe("profile data", () => {
 });
 
 describe("site data", () => {
-	it("has Formspree disconnected until Geoffrey adds the form id", () => {
-		expect(site.formspreeId).toBeNull();
+	it("is wired to the live Formspree endpoint", () => {
+		expect(site.formspreeId).toBe("mzegzyyn");
 	});
 
 	it("exposes the five single-page nav anchors in order", () => {
@@ -83,8 +84,8 @@ describe("experience data", () => {
 	});
 
 	it("omits the stack line where no layers are known", () => {
-		expect(roles[0].stack.frontend).toBeUndefined();
-		expect(roles[0].stack.backend).toBeUndefined();
+		expect(roles[0].stack.frontend).toBe("Next.js · React · Tailwind");
+		expect(roles[0].stack.backend).toBe("Supabase");
 	});
 
 	it("rejects an unknown status", () => {

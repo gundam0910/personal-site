@@ -36,17 +36,16 @@ the components. Invalid data fails loudly at build time.
 
 ## TODO slots (fill these in)
 
-1. **Professional hero photo** — replace `public/img/gh-avatar.jpg` (currently the GitHub
-   avatar) and update `profile.photo` if the filename changes.
-2. **Résumé PDF** — drop `public/resume.pdf`, then set `profile.resumeReady: true`
-   (the download button stays hidden until then).
-3. **Formspree** — create a form at formspree.io (free), put the endpoint id in
-   `site.formspreeId`. Until then the form shows "not yet connected" (no fake success).
-4. **Gov-health dates** — confirm the engagement range and replace `"dates tbd"` in
+1. **Gov-health dates** — confirm the engagement range and replace `"dates tbd"` in
    `app/data/experience.ts`.
-5. **Typed phrases** — reword `site.typedPhrases` (3–4 lines you want to rotate).
-6. **OG share image** — replace `public/og.png` (1200×630) with a final design if wanted.
-7. **Project links** — add `links: [{ label, url }]` per project in `app/data/projects.ts`.
+2. **Typed phrases** — reword `site.typedPhrases` (3–4 lines you want to rotate).
+3. **Project links** — add `links: [{ label, url }]` per project in `app/data/projects.ts`.
+4. **OG share image** — a generated card ships at `public/og.png` (uses your portrait);
+   replace with custom art anytime.
+
+Done already: portrait (`public/img/geoffrey-portrait.webp`), résumé
+(`public/resume.pdf`, `resumeReady: true`), Formspree (`formspreeId` set), Regan stack
+line (from the risi-biz-web monorepo).
 
 ## Routes
 

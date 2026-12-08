@@ -13,8 +13,13 @@ const contactSchema = z.object({
 type FormState = "idle" | "submitting" | "success" | "error";
 type FieldErrors = Partial<Record<"name" | "email" | "message", string>>;
 
-export function Contact({ formspreeIdOverride }: { formspreeIdOverride?: string }) {
-	const formspreeId = formspreeIdOverride ?? site.formspreeId;
+export function Contact({
+	formspreeIdOverride,
+}: {
+	formspreeIdOverride?: string | null;
+}) {
+	const formspreeId =
+		formspreeIdOverride !== undefined ? formspreeIdOverride : site.formspreeId;
 	const connected = formspreeId !== null && formspreeId !== "";
 	const [errors, setErrors] = useState<FieldErrors>({});
 	const [state, setState] = useState<FormState>("idle");

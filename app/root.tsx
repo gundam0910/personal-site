@@ -13,7 +13,7 @@ import "./app.css";
 export const links: Route.LinksFunction = () => [
 	{
 		rel: "preload",
-		href: "/fonts/space-grotesk-700.woff2",
+		href: "/fonts/space-grotesk-500.woff2",
 		as: "font",
 		type: "font/woff2",
 		crossOrigin: "anonymous",
@@ -21,13 +21,6 @@ export const links: Route.LinksFunction = () => [
 	{
 		rel: "preload",
 		href: "/fonts/ibm-plex-sans-400.woff2",
-		as: "font",
-		type: "font/woff2",
-		crossOrigin: "anonymous",
-	},
-	{
-		rel: "preload",
-		href: "/fonts/ibm-plex-sans-500.woff2",
 		as: "font",
 		type: "font/woff2",
 		crossOrigin: "anonymous",

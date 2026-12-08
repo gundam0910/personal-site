@@ -211,3 +211,6 @@ docs/*.docx
 
 # MSYS / Windows crash dumps
 *.stackdump
+
+# Playwright MCP session artifacts
+.playwright-mcp/

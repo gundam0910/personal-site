@@ -1272,28 +1272,6 @@ section[id] {
 	color: var(--amber-text);
 }
 
-/* ============ legacy console accents (used by routes until Task 13 cleanup) ============ */
-.eyebrow {
-	font-family: var(--font-mono);
-	font-size: 11px;
-	letter-spacing: 0.18em;
-	text-transform: uppercase;
-	color: var(--faint);
-}
-.status-dot {
-	display: inline-block;
-	width: 8px;
-	height: 8px;
-	border-radius: 50%;
-	animation: pulse 2.4s ease-in-out infinite;
-}
-.grid-bg {
-	background-image:
-		linear-gradient(color-mix(in srgb, var(--ink) 4%, transparent) 1px, transparent 1px),
-		linear-gradient(90deg, color-mix(in srgb, var(--ink) 4%, transparent) 1px, transparent 1px);
-	background-size: 32px 32px;
-}
-
 /* ============ responsive ============ */
 @media (max-width: 900px) {
 	.about-grid,

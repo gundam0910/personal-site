@@ -1,25 +1,24 @@
 import { useEffect, useState } from "react";
-import { Moon, Sun } from "lucide-react";
 
-const STORAGE_KEY = "ledger-theme";
+const STORAGE_KEY = "site-theme";
+
+function readInitialTheme(): "light" | "dark" {
+	const stored = window.localStorage.getItem(STORAGE_KEY);
+	if (stored === "light" || stored === "dark") return stored;
+	return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+}
 
 export function ThemeToggle() {
-	const [theme, setTheme] = useState<"ledger-dark" | "ledger-light" | null>(null);
+	const [theme, setTheme] = useState<"light" | "dark">("light");
 
 	useEffect(() => {
-		const stored = window.localStorage.getItem(STORAGE_KEY);
-		const initial =
-			stored === "ledger-light" || stored === "ledger-dark"
-				? stored
-				: window.matchMedia("(prefers-color-scheme: light)").matches
-					? "ledger-light"
-					: "ledger-dark";
+		const initial = readInitialTheme();
 		document.documentElement.setAttribute("data-theme", initial);
 		setTheme(initial);
 	}, []);
 
 	function toggle() {
-		const next = theme === "ledger-dark" ? "ledger-light" : "ledger-dark";
+		const next = theme === "dark" ? "light" : "dark";
 		document.documentElement.setAttribute("data-theme", next);
 		window.localStorage.setItem(STORAGE_KEY, next);
 		setTheme(next);
@@ -29,10 +28,10 @@ export function ThemeToggle() {
 		<button
 			type="button"
 			onClick={toggle}
-			aria-label="Toggle color theme"
-			className="btn btn-ghost btn-sm btn-circle"
+			aria-label="Toggle light / dark theme"
+			className="theme-btn"
 		>
-			{theme === "ledger-light" ? <Moon size={18} /> : <Sun size={18} />}
+			{theme === "dark" ? "☼" : "☾"}
 		</button>
 	);
 }

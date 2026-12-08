@@ -1271,6 +1271,9 @@ section[id] {
 	z-index: 50;
 	background: color-mix(in srgb, var(--bg) 82%, transparent);
 	backdrop-filter: blur(10px);
+	/* Keeps the frosted blur from ghosting the composited shape/ring
+	   animations beneath it (Chromium mirrored-paint bug). */
+	isolation: isolate;
 }
 .site-head .wrap {
 	display: flex;
@@ -1349,11 +1352,28 @@ section[id] {
 	.sec {
 		padding: 64px 0;
 	}
-	.site-nav {
-		gap: 14px;
+	.site-head .wrap {
+		flex-wrap: wrap;
+		height: auto;
+		padding-top: 12px;
+		padding-bottom: 4px;
 	}
-	.site-nav a:not(:last-child) {
+	.site-nav {
+		order: 3;
+		width: 100%;
+		gap: 16px;
+		justify-content: flex-start;
+		overflow-x: auto;
+		-webkit-overflow-scrolling: touch;
+		scrollbar-width: none;
+		padding-bottom: 8px;
+	}
+	.site-nav::-webkit-scrollbar {
 		display: none;
+	}
+	.site-nav a {
+		font-size: 12.5px;
+		white-space: nowrap;
 	}
 	.proj-grid,
 	.recog-grid {

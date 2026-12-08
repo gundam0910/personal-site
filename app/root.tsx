@@ -11,28 +11,23 @@ import type { Route } from "./+types/root";
 import "./app.css";
 
 export const links: Route.LinksFunction = () => [
-	{ rel: "preconnect", href: "https://fonts.googleapis.com" },
-	{
-		rel: "preconnect",
-		href: "https://fonts.gstatic.com",
-		crossOrigin: "anonymous",
-	},
-	{
-		rel: "stylesheet",
-		href: "https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Space+Grotesk:wght@500;600;700&display=swap",
-	},
+	{ rel: "preload", href: "/fonts/space-grotesk-700.woff2", as: "font", type: "font/woff2", crossOrigin: "anonymous" },
+	{ rel: "preload", href: "/fonts/ibm-plex-sans-400.woff2", as: "font", type: "font/woff2", crossOrigin: "anonymous" },
+	{ rel: "preload", href: "/fonts/ibm-plex-sans-500.woff2", as: "font", type: "font/woff2", crossOrigin: "anonymous" },
+	{ rel: "preload", href: "/fonts/ibm-plex-mono-500.woff2", as: "font", type: "font/woff2", crossOrigin: "anonymous" },
 ];
 
 // Runs before hydration so the correct theme is set on first paint (no flash).
+// First visit honors prefers-color-scheme: dark; otherwise light. Toggle wins afterwards.
 const noFlashThemeScript = `
 (function () {
 	try {
-		var stored = window.localStorage.getItem("ledger-theme");
-		var theme = stored === "ledger-light" || stored === "ledger-dark"
+		var stored = window.localStorage.getItem("site-theme");
+		var theme = stored === "light" || stored === "dark"
 			? stored
-			: window.matchMedia("(prefers-color-scheme: light)").matches
-				? "ledger-light"
-				: "ledger-dark";
+			: window.matchMedia("(prefers-color-scheme: dark)").matches
+				? "dark"
+				: "light";
 		document.documentElement.setAttribute("data-theme", theme);
 	} catch (e) {}
 })();
@@ -40,7 +35,7 @@ const noFlashThemeScript = `
 
 export function Layout({ children }: { children: React.ReactNode }) {
 	return (
-		<html lang="en" data-theme="ledger-dark">
+		<html lang="en" data-theme="light">
 			<head>
 				<meta charSet="utf-8" />
 				<meta name="viewport" content="width=device-width, initial-scale=1" />

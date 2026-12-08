@@ -19,7 +19,10 @@ recruiters and clients.
 - Look and feel per the approved v3 mockup: light-first, white cards on soft gray, rounded
   corners, soft shadows, pill buttons, centered hero with circular photo + multicolor ring,
   floating ops-flavored confetti shapes, marker-highlight section titles
-- Light + dark mode via CSS variables, no flash on load, toggle persisted (existing behavior kept)
+- Light + dark mode via CSS variables, no flash on load, toggle persisted. **First-visit
+  default (builder-check resolution):** respect `prefers-color-scheme` per the original
+  brief — light unless the OS explicitly prefers dark; the dark theme stays first-class
+  via the toggle. The approved design is light-first.
 - Working typed rotating line, `prefers-reduced-motion` respected everywhere
 - Keep `/about`, `/experience`, `/projects`, `/contact` working as **301 redirects to home
   section anchors** (`/#about` etc.) — decided: single-page + redirects, not multi-page
@@ -53,8 +56,10 @@ recruiters and clients.
 - Tailwind CSS 4 stays. **DaisyUI stays as a dependency** but demoted: themes remapped to the
   new palette (bg/card/ink/dim/faint/line/amber/teal/blue/violet tokens), used mainly for
   form controls; all signature components are bespoke CSS co-located with Tailwind utilities
-- Content lives in typed, centralized files under `src/data/` (moved from `app/lib/data.ts`),
-  Zod-validated at module load; content edits must never touch components
+- Content lives in typed, centralized files under `app/data/` (moved from `app/lib/data.ts`;
+  builder-call: repo convention — `src/` in the original brief was an example, and only
+  `app/**` is type-checked by tsconfig.cloudflare.json). Zod-validated at module load;
+  content edits must never touch components
 - lucide-react icon note: brand icons (GitHub/LinkedIn) stay as inline SVGs — the installed
   version dropped them (intentional, per prior handoff)
 - No `Co-Authored-By` trailer on commits (repo rule)
@@ -71,7 +76,7 @@ recruiters and clients.
   redirect route module for the four legacy paths using `redirect(..., 301)`; `/api/contact`
   stays only if a form backend is chosen
 - **Contact form**: DECIDED — **Formspree** (Geoffrey picked it, 2026-12-08). The form POSTs
-  to `https://formspree.io/f/<id>`; the endpoint id lives in `src/data/site.ts` as
+  to `https://formspree.io/f/<id>`; the endpoint id lives in `app/data/site.ts` as
   `formspreeId: string | null`. Until Geoffrey creates the form and pastes the real id,
   the form renders in a visible "not yet connected" state (no fake success); client-side
   Zod validation stays. `api.contact.ts` (console.log stub) is removed — Formspree removes
@@ -103,7 +108,7 @@ recruiters and clients.
    "not yet connected ◊" state until then (never fake success)
 7. **Footer** — © line + `● all systems online — geoff-ayap.site`
 
-## Data model (`src/data/`)
+## Data model (`app/data/`)
 
 - `profile.ts` — name, role, tagline, positioning, summary, email, github, linkedin,
   location, focus, availability, photo (`/img/gh-avatar.png` for now), resume flag
@@ -119,7 +124,7 @@ recruiters and clients.
 ## Build sequence (commit per step)
 
 1. Design tokens (theme vars, fonts self-hosted, base CSS)
-2. Data layer move + Zod schemas (`src/data/`)
+2. Data layer move + Zod schemas (`app/data/`)
 3. Layout/nav/footer + redirect routes
 4. Hero (photo, typed line, shapes, CTAs)
 5. About + stats
@@ -139,4 +144,4 @@ recruiters and clients.
 - OG share image replacement (generated one ships in the meantime)
 - 3–4 typed role phrases (mockup phrases ship as defaults — reword freely)
 - Contact form backend decision — DECIDED: Formspree. Remaining: create the form at
-  formspree.io (free), paste the form id into `src/data/site.ts` → form goes live
+  formspree.io (free), paste the form id into `app/data/site.ts` → form goes live

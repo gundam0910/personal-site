@@ -276,10 +276,30 @@ section[id] {
 @keyframes float {
 	0%,
 	100% {
-		translate: 0 0;
+		transform: translateY(0);
 	}
 	50% {
-		translate: 0 -9px;
+		transform: translateY(-12px);
+	}
+}
+/* Rotated shapes keep their angle inside the animation (transform is one
+	property — a static rotate would be overwritten by the float keyframes). */
+@keyframes float-rot18 {
+	0%,
+	100% {
+		transform: rotate(18deg) translateY(0);
+	}
+	50% {
+		transform: rotate(18deg) translateY(-12px);
+	}
+}
+@keyframes float-rot40 {
+	0%,
+	100% {
+		transform: rotate(40deg) translateY(0);
+	}
+	50% {
+		transform: rotate(40deg) translateY(-12px);
 	}
 }
 @keyframes spin {
@@ -535,8 +555,7 @@ section[id] {
 	height: 22px;
 	border-radius: 6px;
 	background: color-mix(in srgb, var(--blue) 70%, transparent);
-	transform: rotate(18deg);
-	animation: float 6.4s 1.2s ease-in-out infinite;
+	animation: float-rot18 6.4s 1.2s ease-in-out infinite;
 }
 .sh-5 {
 	bottom: 14%;
@@ -563,8 +582,7 @@ section[id] {
 	border-radius: 3px;
 	background: var(--teal);
 	opacity: 0.55;
-	transform: rotate(40deg);
-	animation: float 6.8s 1.6s ease-in-out infinite;
+	animation: float-rot40 6.8s 1.6s ease-in-out infinite;
 }
 .sh-8 {
 	top: 70%;
@@ -1365,14 +1383,12 @@ section[id] {
 }
 
 /* ============ reduced motion ============ */
+/* Decorative animations intentionally run regardless of prefers-reduced-motion
+	(owner's call, matching the Pofology reference). Smooth scrolling is still
+	disabled for reduced-motion users since scrolling motion is the strongest
+	vestibular trigger. */
 @media (prefers-reduced-motion: reduce) {
 	html {
 		scroll-behavior: auto;
-	}
-	*,
-	*::before,
-	*::after {
-		animation: none !important;
-		transition: none !important;
 	}
 }

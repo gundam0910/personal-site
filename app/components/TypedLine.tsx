@@ -5,23 +5,15 @@ const DELETE_MS = 26;
 const HOLD_MS = 1900;
 const GAP_MS = 420;
 
+// The typed line animates unconditionally (owner's call — matches the
+// Pofology reference; the site no longer gates motion on
+// prefers-reduced-motion).
 export function TypedLine({ phrases }: { phrases: string[] }) {
 	const [text, setText] = useState(phrases[0] ?? "");
-	const [staticMode, setStaticMode] = useState(false);
 	const timer = useRef<number | undefined>(undefined);
 
 	useEffect(() => {
 		if (phrases.length <= 1) return;
-		// Reduced motion: show the full phrase, run no timers, no blinking caret.
-		// (Set inside a macrotask so the browser, not the effect body, applies it.)
-		if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-			const id = window.setTimeout(() => {
-				setText(phrases[0]);
-				setStaticMode(true);
-			}, 0);
-			timer.current = id;
-			return () => window.clearTimeout(id);
-		}
 		let phrase = 0;
 		let char = phrases[0].length;
 		let deleting = true;
@@ -55,7 +47,7 @@ export function TypedLine({ phrases }: { phrases: string[] }) {
 		<p className="typed-line">
 			<span className="prompt">&gt;</span>
 			<span className="typed">{text}</span>
-			{!staticMode && <span className="caret" aria-hidden="true" />}
+			<span className="caret" aria-hidden="true" />
 		</p>
 	);
 }

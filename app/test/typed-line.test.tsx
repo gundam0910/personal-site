@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react";
+import { act, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { TypedLine } from "../components/TypedLine";
 
@@ -26,6 +26,7 @@ function stubMatchMedia(matches: boolean) {
 
 afterEach(() => {
 	vi.unstubAllGlobals();
+	vi.useRealTimers();
 });
 
 describe("TypedLine", () => {
@@ -35,11 +36,19 @@ describe("TypedLine", () => {
 		expect(screen.getByText(">")).toBeInTheDocument();
 	});
 
-	it("renders statically under prefers-reduced-motion", async () => {
+	it("keeps animating even when the OS asks for reduced motion", () => {
 		stubMatchMedia(true);
-		const { container } = render(<TypedLine phrases={phrases} />);
-		await new Promise((r) => setTimeout(r, 150));
-		expect(container.querySelector(".typed")?.textContent).toBe(phrases[0]);
-		expect(container.querySelector(".caret")).toBeNull();
+		vi.useFakeTimers();
+		try {
+			const { container } = render(<TypedLine phrases={phrases} />);
+			expect(container.querySelector(".caret")).not.toBeNull();
+			act(() => {
+				vi.advanceTimersByTime(2000);
+			});
+			// 1900ms after mount the first tick starts deleting — proof it runs.
+			expect(container.querySelector(".typed")?.textContent).not.toBe(phrases[0]);
+		} finally {
+			vi.useRealTimers();
+		}
 	});
 });
